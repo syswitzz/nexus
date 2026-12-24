@@ -77,7 +77,10 @@
     "codepen.io": "Code playground",
     "postman.co": "API workspace",
     "cloudflare.com": "Cloudflare dashboard",
-    "neon.tech": "Postgres console"
+    "neon.tech": "Postgres console",
+    "x.com": "X feed",
+    "gemini.google.com": "Gemini assistant",
+    "takeuforward.org": "DSA course sheet"
   };
   const rootFolders = new Set(["bookmarks toolbar", "bookmarks menu", "other bookmarks", "mobile bookmarks"]);
   const folderOrder = ["AI", "Social Media", "Watch", "Tech & Learning", "Academics", "Read", "Design & Assets", "Utilities", "Docs & Roadmap", "Tech Tools"];
@@ -231,8 +234,12 @@
   }
 
   function descriptionFor(bookmark) {
-    const host = getHost(bookmark.url);
-    return descriptions[host] || "Saved website";
+    const parts = getHost(bookmark.url).split(".");
+    for (let index = 0; index < parts.length - 1; index++) {
+      const domain = parts.slice(index).join(".");
+      if (descriptions[domain]) return descriptions[domain];
+    }
+    return "Saved website";
   }
 
   function appendCategoryIcon(element, category) {
