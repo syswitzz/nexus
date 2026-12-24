@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0d10">
+    <meta name="description" content="A quiet, fast home for your bookmarks.">
+    <title>NEXUS — Personal bookmarks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="NEXUS home"><span class="brand-mark" aria-hidden="true"></span>NEXUS</a>
+        <div class="topbar-meta">
+          <span id="bookmark-count">Loading bookmarks</span>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="search" type="search" placeholder="Search bookmarks…" autocomplete="off" aria-label="Search bookmarks">
+            <kbd>/</kbd>
+          </label>
+          <label class="import-button" for="bookmark-file">Import export</label>
+          <input id="bookmark-file" type="file" accept=".html,.htm,text/html">
+          <button id="reset-button" class="text-button" type="button" hidden>Reset</button>
+        </div>
+      </header>
+
+      <nav id="category-nav" class="category-nav" aria-label="Bookmark categories"></nav>
+
+      <main class="content-area">
+        <section id="frequent-section" class="frequent-section" aria-labelledby="frequent-title" hidden>
+          <div class="section-heading frequent-heading">
+            <div class="section-title-wrap">
+              <span class="section-dot frequent-dot" aria-hidden="true"></span>
+              <h2 id="frequent-title">Frequent</h2>
+              <span id="frequent-count" class="count-pill">0</span>
+            </div>
+            <p>Quick access</p>
+          </div>
+          <div id="frequent-list" class="frequent-list"></div>
+        </section>
+
+        <div id="bookmark-grid" class="bookmark-grid" aria-live="polite"></div>
+
+        <footer class="footer">
+          <span id="updated-note">Original Firefox export</span>
+          <span>Stored in this browser</span>
+        </footer>
+      </div>
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    </main>
+    <script src="bookmarks.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
