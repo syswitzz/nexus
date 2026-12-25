@@ -1,23 +1,36 @@
 # NEXUS
 
-A static bookmark dashboard. No build, no backend.
+A personal bookmark dashboard that keeps your saved links in one place.
 
-![NEXUS screenshot](screenshot.png)
+**Live:** https://nexus.anshu.eu.org
+
+![NEXUS dashboard](screenshot.png)
+
+## Features
+
+- Bookmarks organized by categories and folders
+- Search across all bookmarks
+- Keyboard shortcuts: `/` to search, `↑`/`↓` to move, `Enter` to open, `Esc` to clear
+- Frequent section for the links you pin
+- Comfortable and compact layout
+- Import bookmarks from a browser HTML export (merge or replace)
+- Edit bookmark names
+- Changes saved in your browser, with a reset option
 
 ## Import bookmarks
 
-1. In Firefox, open **Bookmarks Manager** (`Ctrl+Shift+O`).
-2. Click **Import and Backup** → **Export Bookmarks to HTML...** and save the file.
-3. Open NEXUS and click **Import**.
-4. Select the exported `.html` file.
-5. Choose **Merge** to add new bookmarks, or **Replace** to swap the whole collection.
-
-Imported bookmarks and favorites are saved in your browser's local storage. **Reset** restores the default collection.
+1. Export your bookmarks as an HTML file from your browser.
+   - **Firefox:** Bookmarks Manager (`Ctrl+Shift+O`) → **Import and Backup** → **Export Bookmarks to HTML...**
+2. Open NEXUS and click **Import**.
+3. Select the exported `.html` file.
+4. Choose **Merge** to add new bookmarks, or **Replace** to swap the whole collection.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder with any static server:
+No build or install needed.
 
 ```sh
 python3 -m http.server
 ```
+
+Then open `http://localhost:8000`.
