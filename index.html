@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0d10">
     <meta name="description" content="A quiet, fast home for your bookmarks.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <title>NEXUS — Personal bookmarks</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,39 +22,109 @@
         <div class="topbar-actions">
           <label class="search-box">
             <span class="search-icon" aria-hidden="true"></span>
-            <input id="search" type="search" placeholder="Search bookmarks…" autocomplete="off" aria-label="Search bookmarks">
+            <input id="search" type="search" placeholder="Search…" autocomplete="off" aria-label="Search bookmarks">
             <kbd>/</kbd>
           </label>
-          <label class="import-button" for="bookmark-file">Import export</label>
+          <button id="view-toggle" class="icon-button" type="button" aria-label="Switch to compact view" aria-pressed="false" title="Compact view">
+            <svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M4 6h12M4 10h12M4 14h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="btn-label" id="view-toggle-label">Compact</span>
+          </button>
+          <label class="import-button" for="bookmark-file" aria-label="Import bookmarks" title="Import bookmarks">
+            <svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M10 3v9m0 0 3-3m-3 3-3-3M4 14.5h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="btn-label">Import</span>
+          </label>
           <input id="bookmark-file" type="file" accept=".html,.htm,text/html">
-          <button id="reset-button" class="text-button" type="button" hidden>Reset</button>
+          <button id="reset-button" class="icon-button" type="button" aria-label="Reset to original" title="Reset to original" hidden>
+            <svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M4 7h9a3 3 0 0 1 0 6H9m-5-6 2.5-2.5M4 7l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="btn-label">Reset</span>
+          </button>
         </div>
       </header>
 
-      <nav id="category-nav" class="category-nav" aria-label="Bookmark categories"></nav>
-
-      <main class="content-area">
-        <section id="frequent-section" class="frequent-section" aria-labelledby="frequent-title" hidden>
-          <div class="section-heading frequent-heading">
-            <div class="section-title-wrap">
-              <span class="section-dot frequent-dot" aria-hidden="true"></span>
-              <h2 id="frequent-title">Frequent</h2>
-              <span id="frequent-count" class="count-pill">0</span>
-            </div>
-            <p>Quick access</p>
+      <div class="app-body">
+        <aside class="sidebar">
+          <div class="sidebar-heading">
+            <span class="sidebar-title">Categories</span>
           </div>
-          <div id="frequent-list" class="frequent-list"></div>
-        </section>
+          <nav id="category-nav" class="category-nav" aria-label="Bookmark categories"></nav>
+        </aside>
 
-        <div id="bookmark-grid" class="bookmark-grid" aria-live="polite"></div>
+        <main class="content-area">
+          <section id="frequent-section" class="frequent-section" aria-labelledby="frequent-title" hidden>
+            <div class="section-heading frequent-heading">
+              <div class="section-title-wrap">
+                <span class="section-dot frequent-dot" aria-hidden="true"></span>
+                <h2 id="frequent-title">Frequent</h2>
+                <span id="frequent-count" class="count-pill">0</span>
+              </div>
+            </div>
+            <div id="frequent-list" class="frequent-list"></div>
+          </section>
 
-        <footer class="footer">
-          <span id="updated-note">Original Firefox export</span>
-          <span>Stored in this browser</span>
-        </footer>
+          <div id="bookmark-grid" class="bookmark-grid" aria-live="polite"></div>
+
+          <footer class="footer">
+            <span id="updated-note">Original bookmark export</span>
+            <span>Stored in this browser</span>
+          </footer>
+        </main>
       </div>
-      <div id="notice" class="notice" role="status" aria-live="polite"></div>
-    </main>
+    </div>
+    <div id="import-modal" class="modal" hidden>
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+        <div class="modal-head">
+          <h2 id="import-modal-title">Import bookmarks</h2>
+          <p id="import-modal-meta" class="modal-meta"></p>
+        </div>
+        <p class="modal-copy">Choose how to add the imported bookmarks to this collection.</p>
+        <div class="modal-actions">
+          <button id="import-merge" class="primary-button" type="button">Merge</button>
+          <button id="import-replace" class="secondary-button" type="button">Replace</button>
+          <button id="import-cancel" class="ghost-button" type="button">Cancel</button>
+        </div>
+        <p class="modal-note"><span class="modal-note-strong">Merge</span> keeps existing and adds new ones. <span class="modal-note-strong">Replace</span> swaps the whole collection.</p>
+      </div>
+    </div>
+
+    <div id="reset-modal" class="modal" hidden>
+      <div class="modal-backdrop" data-modal-close="reset"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+        <div class="modal-head">
+          <h2 id="reset-modal-title">Reset bookmarks?</h2>
+        </div>
+        <p class="modal-copy">This will restore the original default collection and remove imported bookmarks and favorites saved in this browser.</p>
+        <div class="modal-actions">
+          <button id="reset-cancel" class="secondary-button" type="button">Cancel</button>
+          <button id="reset-confirm" class="danger-button" type="button">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="edit-modal" class="modal" hidden>
+      <div class="modal-backdrop" data-modal-close="edit"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+        <div class="modal-head">
+          <h2 id="edit-modal-title">Edit bookmark</h2>
+          <p id="edit-modal-meta" class="modal-meta"></p>
+        </div>
+        <label class="field">
+          <span class="field-label">Title</span>
+          <input id="edit-title-input" class="field-input" type="text" maxlength="200" autocomplete="off">
+        </label>
+        <div class="modal-actions">
+          <button id="edit-save" class="primary-button" type="button">Save</button>
+          <button id="edit-cancel" class="ghost-button" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
     <script src="bookmarks.js"></script>
     <script src="app.js"></script>
   </body>
