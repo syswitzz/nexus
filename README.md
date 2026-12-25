@@ -1,11 +1,23 @@
 # NEXUS
 
-A static, dark-first bookmark dashboard populated from the Firefox export in `bookmarks.js`.
+A static bookmark dashboard. No build, no backend.
 
-## Run
+![NEXUS screenshot](screenshot.png)
 
-Open `index.html` directly in a browser, or serve this folder with any static web server. No build step or package install is required.
+## Import bookmarks
 
-Use **Import export** to select a Firefox `bookmarks.html` file. Top-level folders (below Firefox's root containers such as **Bookmarks Toolbar**) become categories, and their subfolders render as nested groups inside each category — for example **Read** contains **Articles** and **Manga & Manhwa**, **Tech & Learning** contains its six subfolders, and **Utilities** contains **Cybersecurity**. Categories always appear in a fixed order (AI, Social Media, Watch, Tech & Learning, Academics, Read, Design & Assets, Utilities, Docs & Roadmap, Tech Tools), with each category's subfolders in their fixed order too; imported paths are normalized to this hierarchy regardless of export order, and any new folders are appended. Root-level shortcuts and uncategorized bookmarks are ignored. The imported list and Frequent pins are saved in that browser's local storage; **Reset** restores the included export.
+1. In Firefox, open **Bookmarks Manager** (`Ctrl+Shift+O`).
+2. Click **Import and Backup** → **Export Bookmarks to HTML...** and save the file.
+3. Open NEXUS and click **Import**.
+4. Select the exported `.html` file.
+5. Choose **Merge** to add new bookmarks, or **Replace** to swap the whole collection.
 
-Favicons and the Inter font load from Google-hosted services when online. The dashboard and bookmark data are otherwise static.
+Imported bookmarks and favorites are saved in your browser's local storage. **Reset** restores the default collection.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder with any static server:
+
+```sh
+python3 -m http.server
+```
